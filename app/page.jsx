@@ -7,9 +7,9 @@ import { skills, work, awards, certificates } from "@/data/content";
 const Ext = ({ href, className = "link", children }) => (
   <a className={className} href={href} target="_blank" rel="noopener">{children}</a>
 );
-const Section = ({ id, title, children }) => (
+const Section = ({ id, title, split, children }) => (
   <section id={id} className="band">
-    <div className="wrap"><h2>{title}</h2>{children}</div>
+    <div className={split ? "wrap split" : "wrap"}><h2>{title}</h2><div>{children}</div></div>
   </section>
 );
 
@@ -18,19 +18,16 @@ export default function Page() {
     <>
       <Navbar />
       <main>
-        <section id="home" className="hero">
+        <section id="home" className="hero pt-18">
           <div className="wrap grid items-center gap-14 py-16 md:grid-cols-[1.3fr_1fr] md:py-24">
             <div>
-                            <h1>Building software that works for people.</h1>
-              <p className="my-7 text-lg text-sand/85">I’m Tria, a Software Engineer focused on backend development, applied AI, and workflow automation.</p>
+                            <h1>Hi, I’m <span className="name">Tria Agusti</span>.</h1>
+              <p className="mt-5 text-2xl font-semibold md:text-3xl">I build practical software that makes everyday work simpler.</p>
+              <p className="my-6 text-lg text-sand/80">I’m Tria, a Software Engineer focused on backend development, applied AI, and workflow automation.</p>
               <div className="flex flex-wrap items-center gap-3">
                 <a className="btn light" href="#projects">See my projects</a>
                 <a className="btn ghost" href="#contact">Get in touch</a>
-                <a className="btn ghost" href="/cv">My CV</a>
               </div>
-              <dl className="proof">
-                {[["Top 3", "Perempuan Inovasi GENerasiAI 2026"], ["Top 20", "Link Women Batch 2"], ["Team Lead", "AIRA, backend and AI"]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-              </dl>
             </div>
             <div className="portrait">
               <div className="status"><span aria-hidden="true" /><p><strong>Open to opportunities</strong>Full-time, internship, and freelance</p></div>
@@ -47,15 +44,17 @@ export default function Page() {
               <div key={t} className="card border-t-4 border-t-brown"><h4>{t}</h4><p>{d}</p></div>
             ))}
           </div>
+        <h3 className="mt-16">Skills</h3>
+          {skills.map(([k, v]) => (
+            <div key={k} className="line md:grid-cols-[11rem_1fr]"><h4>{k}</h4><ul className="chips">{v.split(", ").map((x) => <li key={x}>{x}</li>)}</ul></div>
+          ))}
         </Section>
 
         <Section id="projects" title="Projects">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{projects.map((p) => <Thumb key={p.slug} p={p} />)}</div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{projects.map((p, i) => <Thumb key={p.slug} p={p} wide={i < 2} />)}</div>
           <h3 className="mt-16">Link Women assignments</h3>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{tasks.map((p) => <Thumb key={p.slug} p={p} />)}</div>
-        </Section>
-
-        <Section id="awards" title="Programs and awards">
+        <h3 className="mt-16">Programs and awards</h3>
           <div className="grid gap-6 md:grid-cols-2">
             {awards.map(([rank, name, text, url]) => (
               <div key={name} className="award">
@@ -66,15 +65,12 @@ export default function Page() {
           </div>
         </Section>
 
-        <Section id="skills" title="Skills">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {skills.map(([k, v]) => (
-              <div key={k} className="card"><h4>{k}</h4><ul className="chips">{v.split(", ").map((x) => <li key={x}>{x}</li>)}</ul></div>
-            ))}
-          </div>
-        </Section>
+        
 
-        <Section id="experience" title="Work experience">
+        
+
+        <section id="experience" className="band">
+          <div className="wrap split"><h2>Work experience</h2><div>
           <ol className="timeline">
             {work.map(([role, place, period, , points]) => (
               <li key={place}>
@@ -84,22 +80,24 @@ export default function Page() {
               </li>
             ))}
           </ol>
-        </Section>
-
-        
-
-        <Section id="education" title="Education">
+        </div></div>
+          <div id="education" className="wrap split mt-20"><h2>Education</h2><div>
           <div className="degree">
             <div><h3>Bachelor of Accounting</h3><p>Universitas Terbuka, 2020–2024</p><p>An analytical foundation for understanding processes and working with data.</p></div>
             <p className="gpa"><strong>3.78</strong>GPA out of 4.00</p>
           </div>
-          <h3 className="mt-14">Certificates</h3>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {certificates.map(([year, name, by, url]) => (
-              <div key={name} className="card flex flex-col"><p className="meta">{year}, {by}</p><h4 className="grow">{name}</h4><Ext href={url}>View certificate</Ext></div>
-            ))}
-          </div>
-        </Section>
+          <h3 className="mt-12">Certificates</h3>
+          {certificates.map(([year, name, by, url]) => (
+            <Ext key={name} href={url} className="line cert grid-cols-[3.5rem_1fr_auto]">
+              <span className="meta">{year}</span><span><strong>{name}</strong><span className="meta block">{by}</span></span><span aria-hidden="true">↗</span>
+            </Ext>
+          ))}
+        </div></div>
+        </section>
+
+        
+
+        
         <Section id="contact" title="Contact">
           <p className="mb-8 text-lg">I’m open to opportunities in backend development, applied AI, and workflow automation. Let’s talk about what you’re building.</p>
           <div className="flex gap-8">
