@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const LINKS = [["home", "Home"], ["about", "About"], ["projects", "Projects"], ["experience", "Experience"], ["contact", "Contact"]];
@@ -9,6 +10,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const [wide, setWide] = useState(false);
+  // Strip cokelat di belakang navbar hanya untuk beranda, yang hero-nya gelap
+  const isHome = usePathname() === "/";
 
   useEffect(() => {
     const onScroll = () => {
@@ -27,7 +30,7 @@ export default function Navbar() {
 
   // Tinggi header dibuat tetap supaya halaman tidak melompat saat navbar melebar
   return (
-    <header className={`pointer-events-none sticky top-0 z-20 h-[72px] ${wide ? "" : "bg-espresso bg-[radial-gradient(#a4725140_1.5px,transparent_1.5px)] bg-[length:26px_26px] px-4 pt-[10px]"}`}>
+    <header className={`pointer-events-none sticky top-0 z-20 h-[72px] ${wide ? "" : `px-4 pt-[10px] ${isHome ? "bg-espresso bg-[radial-gradient(#a4725140_1.5px,transparent_1.5px)] bg-[length:26px_26px]" : "bg-paper"}`}`}>
       <nav className={`pointer-events-auto mx-auto transition-all duration-300 ${wide ? "max-w-[100%] bg-espresso text-sand shadow-md" : "max-w-[880px] rounded-[18px] border border-apricot/25 bg-[#3A2A1F] text-sand shadow-[0_10px_30px_rgba(0,0,0,0.45)]"}`} aria-label="Main">
         <div className={`mx-auto flex min-h-[52px] flex-wrap items-center justify-between ${wide ? "max-w-6xl px-6" : "px-5"}`}>
           <a href="/#home" className="text-[17px] font-bold">Tria<span className={"text-apricot"}>Agusti</span></a>
