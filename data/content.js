@@ -1,7 +1,7 @@
 const drive = (id) => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
 
 export const assignments = [
-  ["a1.jpg", "Daily meal recommendations", "Meal schedules based on preferences, allergies, and budget, using Google Forms, Sheets, Gemini, and Gmail."],
+  ["a1.jpg", "Daily meal recommendations", "Meal schedules based on preferences, allergies, and budget, using Google Forms, Sheets, Gemini, and Gmail. 27 June to 4 July 2026."],
   ["a2.jpg", "Drive deletion monitoring", "Code by Zapier formats file metadata, Gemini analyzes it, and Gmail alerts the recipient and CC."],
   ["a3.jpg", "Workflow documentation and evaluation", "Documented the monitoring workflow’s architecture, limitations, efficiency improvements, and roadmap."],
 ];

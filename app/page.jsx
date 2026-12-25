@@ -18,7 +18,7 @@ export default function Page() {
     <>
       <Navbar />
       <main>
-        <section id="home" className="hero pt-18">
+        <section id="home" className="hero">
           <div className="wrap grid items-center gap-14 py-16 md:grid-cols-[1.3fr_1fr] md:py-24">
             <div>
                             <h1>Hi, I’m <span className="name">Tria Agusti</span>.</h1>

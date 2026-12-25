@@ -21,7 +21,7 @@
   body { @apply bg-paper text-ink leading-relaxed antialiased; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
   h1 { @apply text-4xl font-bold tracking-tight md:text-6xl; line-height: 1.1; }
   h2 { @apply mb-10 text-3xl font-bold tracking-tight md:text-4xl; }
-  h2::after { content: ""; @apply mt-4 block h-1 w-16 rounded-full bg-brown; }
+  h2::after { content: ""; @apply mt-4 block h-1 w-16 bg-brown; }
   h3 { @apply mb-4 text-2xl md:text-3xl font-bold tracking-tight; }
   h4 { @apply mb-1 text-lg font-semibold; }
   p { @apply mb-3 max-w-2xl; }
@@ -30,45 +30,45 @@
 }
 @layer components {
   .wrap { @apply mx-auto max-w-6xl px-6; }
-  .btn { @apply inline-block rounded-full bg-primary px-6 py-3 font-semibold text-on-primary transition hover:opacity-90; }
-  .link { @apply font-semibold text-brown-dark underline underline-offset-4 transition hover:text-espresso; }
-  .meta { @apply text-xs font-medium uppercase tracking-wide text-brown-dark/80; }
+  .btn { @apply inline-block rounded-full bg-primary px-6 py-3 font-semibold text-on-primary hover:opacity-85; }
+  .link { @apply font-semibold text-brown-dark underline underline-offset-4 hover:text-ink; }
+  .meta { @apply text-sm text-ink/65; }
   .shot { @apply block overflow-hidden rounded-xl shadow-lg; }
   .shot img { @apply block w-full; }
   .hero { @apply relative overflow-hidden bg-espresso text-sand; background-image: radial-gradient(#a4725140 1.5px, transparent 1.5px); background-size: 26px 26px; }
   .pill { @apply text-white mb-6 inline-block rounded-full bg-sage px-4 py-1.5 text-sm font-semibold; }
-  .btn.light { @apply bg-apricot text-espresso hover:brightness-95; }
-  .btn.ghost { @apply border border-sand/40 bg-transparent text-sand hover:border-apricot hover:text-apricot; }
+  .btn.light { @apply bg-apricot text-espresso; }
+  .btn.ghost { @apply border border-sand/40 bg-transparent text-sand hover:border-apricot; }
   .tags { @apply mt-10 flex max-w-none list-none flex-wrap gap-x-6 gap-y-2 border-t border-sand/15 pt-6 pl-0 text-sm text-apricot; }
   .portrait { @apply relative mx-auto w-full max-w-sm pr-5 pb-5; }
   .portrait::before { content: ""; @apply absolute top-10 right-0 bottom-0 left-10 rounded-t-full bg-brown; }
-  .portrait img { @apply relative aspect-4/5 w-full rounded-t-full rounded-b-xl object-cover shadow-2xl; }
+  .portrait img { @apply relative aspect-[4/5] w-full rounded-t-full rounded-b-xl object-cover; }
   .band { @apply py-20 md:py-24; }
   .band:nth-of-type(odd) { @apply bg-tint; }
-  .feature { @apply mb-10 grid overflow-hidden rounded-2xl border border-line bg-card shadow-sm md:grid-cols-2; }
+  .feature { @apply mb-10 grid overflow-hidden rounded-2xl border border-line bg-card md:grid-cols-2; }
   .visual { @apply flex items-center bg-brown p-6 md:p-10; }
   .flip .visual { @apply bg-sage md:order-2; }
   .body { @apply p-7 md:p-10; }
-  .card { @apply rounded-xl border border-line bg-card p-5 shadow-sm transition hover:border-brown/60; }
+  .card { @apply rounded-xl border border-line bg-card p-5; }
   .card .shot { @apply mb-4 shadow-none; }
   .chips { @apply mt-3 mb-0 flex list-none flex-wrap gap-2 pl-0; }
-  .chips li { @apply rounded-md border border-line/60 bg-tint px-3 py-1 text-sm font-medium text-brown-deep; }
+  .chips li { @apply rounded-md bg-tint px-3 py-1 text-sm text-brown-deep; }
   .timeline { @apply m-0 max-w-none list-none space-y-5 border-l-2 border-brown pl-8; }
-  .timeline li { @apply relative rounded-xl border border-line bg-card p-6 shadow-sm; }
-  .timeline li::before { content: ""; @apply absolute top-8 left-[2.6rem] size-4 rounded-full border-4 border-paper bg-brown; }
+  .timeline li { @apply relative rounded-xl border border-line bg-card p-6; }
+  .timeline li::before { content: ""; @apply absolute top-8 -left-[2.6rem] size-4 rounded-full border-4 border-white bg-brown; }
   .place { @apply font-semibold text-sage; }
-  .award { @apply rounded-2xl bg-espresso p-8 text-sand shadow-md; }
+  .award { @apply rounded-2xl bg-espresso p-8 text-sand; }
   .award .link { @apply text-apricot hover:text-sand; }
   .rank { @apply mb-4 text-6xl font-semibold text-apricot; }
-  .degree { @apply flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-line border-l-8 border-l-brown bg-card p-8 shadow-sm; }
-  .gpa { @apply m-0 text-center text-sm font-medium text-sage; }
-  .gpa strong { @apply block text-5xl font-bold; }
+  .degree { @apply flex flex-wrap items-center justify-between gap-6 rounded-2xl border-l-8 border-brown bg-card p-8 shadow-sm; }
+  .gpa { @apply m-0 text-center text-sm text-sage; }
+  .gpa strong { @apply block text-5xl; }
 }
 @layer components {
   .contact::after { @apply mx-auto; }
-  .status { @apply absolute bottom-2 left-2 z-10 flex items-center gap-3 rounded-2xl border border-line bg-paper/95 px-4 py-3 text-ink shadow-xl backdrop-blur-sm sm:-left-6; }
-  .status > span { @apply size-3 shrink-0 rounded-full bg-sage ring-4 ring-sage/20; }
-  .status p { @apply m-0 text-xs text-ink/70; }
+  .status { @apply absolute bottom-0 -left-2 z-10 flex items-center gap-3 rounded-2xl bg-paper px-4 py-3 text-ink shadow-xl sm:-left-8; }
+  .status > span { @apply size-3 rounded-full bg-sage ring-4 ring-sage/20; }
+  .status p { @apply m-0 text-xs text-ink/65; }
   .status strong { @apply block text-sm text-ink; }
   .browser { @apply w-full overflow-hidden rounded-xl bg-card shadow-2xl; }
   .bar { @apply flex items-center gap-1.5 border-b border-line px-3 py-2 text-xs text-ink/50; }
@@ -77,40 +77,41 @@
   .scroll { @apply h-96 overflow-y-auto; }
   .scroll img { @apply block w-full; }
   .flow { @apply m-0 mb-4 flex max-w-none list-none flex-wrap justify-center gap-2 rounded-xl bg-tint p-4; }
-  .flow li { @apply relative flex w-16 flex-col items-center text-center text-[11px] font-semibold leading-tight text-brown-deep; }
-  .flow .node { @apply relative z-10 mb-2 grid size-11 place-items-center rounded-full border border-line bg-card text-brown-dark shadow-sm transition group-hover:border-brown group-hover:text-espresso; }
+  .flow li { @apply flex w-16 flex-col items-center text-center text-xs font-semibold text-brown-deep; }
+  .flow .node { @apply mb-1.5 grid size-11 place-items-center rounded-full bg-card text-brown shadow; }
   .flow.vertical { @apply mx-auto mb-0 w-full max-w-xs flex-col flex-nowrap gap-0 bg-transparent p-0; }
-  .flow.vertical li { @apply relative w-full flex-row items-center gap-4 rounded-2xl border border-line bg-card px-4 py-3 text-left text-sm shadow-lg; }
+  .flow.vertical li { @apply relative w-full flex-row items-center gap-4 rounded-2xl bg-card px-4 py-3 text-left text-sm shadow-lg; }
   .flow.vertical li + li { @apply mt-5; }
   .flow.vertical li + li::before { content: ""; @apply absolute -top-5 left-9 h-5 w-0.5 bg-apricot; }
   .flow.vertical .node { @apply mb-0 shrink-0 bg-tint; }
   .flow small { @apply block text-xs font-normal opacity-70; }
   .period { @apply m-0 text-sm text-ink/65; }
   .period span { @apply ml-2 rounded-full bg-tint px-3 py-1 font-semibold text-brown-deep; }
-  .point { @apply static! rounded-none! border-0! bg-transparent! p-0! before:hidden!; }
+  .point { @apply !static !rounded-none !border-0 !bg-transparent !p-0 before:!hidden; }
   .proof { @apply mt-10 grid grid-cols-3 gap-4 border-t border-sand/15 pt-6; }
   .proof dt { @apply whitespace-nowrap text-lg sm:text-2xl font-bold text-apricot; }
   .proof dd { @apply text-xs text-sand/75; }
-  .icon-link { @apply text-brown-dark transition hover:-translate-y-1 hover:text-espresso; }
+  .icon-link { @apply text-brown-dark transition hover:-translate-y-1 hover:text-ink; }
   .icon-link svg { @apply size-9; }
-  .thumb { @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-sm transition duration-200 hover:-translate-y-1 hover:border-brown hover:shadow-lg; }
-  .cover { @apply grid aspect-video place-items-center overflow-hidden border-b border-line bg-[#EFE5DA]; background-image: radial-gradient(#a4725128 1.25px, transparent 1.25px); background-size: 16px 16px; }
-  .cover > img { @apply h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]; }
-  .cover .flow { @apply m-0 w-full flex-nowrap items-start gap-1 bg-transparent px-4 py-2; }
+  .thumb { @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition hover:-translate-y-1 hover:border-brown hover:shadow-xl; }
+  .cover { @apply grid aspect-video place-items-center overflow-hidden border-b border-line bg-tint; }
+  .cover > img { @apply h-full w-full object-cover object-top; }
+  .cover .flow { @apply m-0 flex-nowrap gap-1 bg-transparent px-2; }
+  .cover .flow { @apply w-full; }
   .cover .flow li { @apply w-auto max-w-24 min-w-0 flex-1; }
-  .cover .flow li + li::before { content: ""; @apply absolute top-5.5 -left-1/2 h-0.5 w-full bg-brown/35; }
-  main > div .scroll { @apply h-128; }
+  main > div .scroll { @apply h-[32rem]; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @layer components {
   .round { @apply grid size-9 cursor-pointer place-items-center rounded-full border border-line; }
+  
   .name { @apply relative whitespace-nowrap text-apricot; }
   .name::after { content: ""; @apply absolute -bottom-1 left-0 h-2 w-full rounded-full bg-brown/70; }
   .split { @apply md:grid md:grid-cols-[15rem_1fr] md:gap-10; }
   .split > h2 { @apply md:sticky md:top-28 md:self-start; }
   .line { @apply grid items-start gap-x-5 gap-y-1 border-t border-line py-4; }
   .line .chips { @apply mt-0; }
-  .cert { @apply rounded-lg px-2 transition hover:bg-tint hover:pl-3; }
+  .cert { @apply transition hover:bg-tint hover:pl-3; }
   .closing { @apply bg-espresso py-24 text-center text-sand; }
   .closing h2 { @apply text-4xl md:text-6xl; }
   .closing h2::after { @apply mx-auto; }
