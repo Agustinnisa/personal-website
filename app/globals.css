@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@theme {
+  --color-brown: #A47251;
+  --color-brown-dark: #7D5339;
+  --color-brown-deep: #4A3022;
+  --color-paper: #FCFBFA;
+  --color-ink: #231C18;
+  --color-line: #E4D5C7;
+  --color-espresso: #2B1D15;
+  --color-sand: #F5ECE3;
+  --color-apricot: #EBC39B;
+  --color-sage: #2F5B52;
+}
+@layer base {
+  html { @apply scroll-smooth scroll-pt-20; }
+  body { @apply bg-paper text-ink leading-relaxed antialiased; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+  h1 { @apply text-4xl font-bold tracking-tight md:text-6xl; line-height: 1.1; }
+  h2 { @apply mb-10 text-3xl font-bold tracking-tight md:text-4xl; }
+  h2::after { content: ""; @apply mt-4 block h-1 w-16 bg-brown; }
+  h3 { @apply mb-4 text-2xl md:text-3xl font-bold tracking-tight; }
+  h4 { @apply mb-1 text-lg font-semibold; }
+  p { @apply mb-3 max-w-2xl; }
+  ul { @apply mb-4 max-w-2xl list-disc space-y-1 pl-5; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-brown; }
+}
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-6; }
+  .btn { @apply inline-block rounded-full bg-brown-dark px-6 py-3 font-semibold text-white hover:bg-brown-deep; }
+  .link { @apply font-semibold text-brown-dark underline underline-offset-4 hover:text-ink; }
+  .meta { @apply text-sm text-ink/65; }
+  .shot { @apply block overflow-hidden rounded-xl shadow-lg; }
+  .shot img { @apply block w-full; }
+  .hero { @apply relative overflow-hidden bg-espresso text-sand; background-image: radial-gradient(#a4725140 1.5px, transparent 1.5px); background-size: 26px 26px; }
+  .pill { @apply mb-6 inline-block rounded-full bg-sage px-4 py-1.5 text-sm font-semibold; }
+  .btn.light { @apply bg-apricot text-espresso hover:bg-sand; }
+  .btn.ghost { @apply border border-sand/40 bg-transparent hover:border-apricot; }
+  .tags { @apply mt-10 flex max-w-none list-none flex-wrap gap-x-6 gap-y-2 border-t border-sand/15 pt-6 pl-0 text-sm text-apricot; }
+  .portrait { @apply relative mx-auto w-full max-w-sm pr-5 pb-5; }
+  .portrait::before { content: ""; @apply absolute top-10 right-0 bottom-0 left-10 rounded-t-full bg-brown; }
+  .portrait img { @apply relative aspect-[4/5] w-full rounded-t-full rounded-b-xl object-cover; }
+  .band { @apply py-20 md:py-24; }
+  .band:nth-of-type(odd) { @apply bg-sand; }
+  .feature { @apply mb-10 grid overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-2; }
+  .visual { @apply flex items-center bg-brown p-6 md:p-10; }
+  .flip .visual { @apply bg-sage md:order-2; }
+  .body { @apply p-7 md:p-10; }
+  .card { @apply rounded-xl border border-line bg-white p-5; }
+  .card .shot { @apply mb-4 shadow-none; }
+  .chips { @apply mt-3 mb-0 flex list-none flex-wrap gap-2 pl-0; }
+  .chips li { @apply rounded-md bg-sand px-3 py-1 text-sm text-brown-deep; }
+  .timeline { @apply m-0 max-w-none list-none space-y-5 border-l-2 border-brown pl-8; }
+  .timeline li { @apply relative rounded-xl border border-line bg-white p-6; }
+  .timeline li::before { content: ""; @apply absolute top-8 -left-[2.6rem] size-4 rounded-full border-4 border-white bg-brown; }
+  .place { @apply font-semibold text-sage; }
+  .award { @apply rounded-2xl bg-espresso p-8 text-sand; }
+  .award .link { @apply text-apricot hover:text-white; }
+  .rank { @apply mb-4 text-6xl font-semibold text-apricot; }
+  .degree { @apply flex flex-wrap items-center justify-between gap-6 rounded-2xl border-l-8 border-brown bg-white p-8 shadow-sm; }
+  .gpa { @apply m-0 text-center text-sm text-sage; }
+  .gpa strong { @apply block text-5xl; }
+}
+@layer components {
+  .contact::after { @apply mx-auto; }
+  .status { @apply absolute bottom-0 -left-2 z-10 flex items-center gap-3 rounded-2xl bg-paper px-4 py-3 text-ink shadow-xl sm:-left-8; }
+  .status > span { @apply size-3 rounded-full bg-sage ring-4 ring-sage/20; }
+  .status p { @apply m-0 text-xs text-ink/65; }
+  .status strong { @apply block text-sm text-ink; }
+  .browser { @apply w-full overflow-hidden rounded-xl bg-white shadow-2xl; }
+  .bar { @apply flex items-center gap-1.5 border-b border-line px-3 py-2 text-xs text-ink/50; }
+  .bar i { @apply size-2 rounded-full bg-line; }
+  .bar span { @apply ml-2 truncate; }
+  .scroll { @apply h-96 overflow-y-auto; }
+  .scroll img { @apply block w-full; }
+  .flow { @apply m-0 mb-4 flex max-w-none list-none flex-wrap justify-center gap-2 rounded-xl bg-sand p-4; }
+  .flow li { @apply flex w-16 flex-col items-center text-center text-[11px] font-semibold text-brown-deep; }
+  .flow .node { @apply mb-1.5 grid size-11 place-items-center rounded-full bg-white text-brown shadow; }
+  .flow.vertical { @apply mx-auto mb-0 w-full max-w-xs flex-col flex-nowrap gap-0 bg-transparent p-0; }
+  .flow.vertical li { @apply relative w-full flex-row items-center gap-4 rounded-2xl bg-white px-4 py-3 text-left text-sm shadow-lg; }
+  .flow.vertical li + li { @apply mt-5; }
+  .flow.vertical li + li::before { content: ""; @apply absolute -top-5 left-9 h-5 w-0.5 bg-apricot; }
+  .flow.vertical .node { @apply mb-0 shrink-0 bg-sand; }
+  .flow small { @apply block text-xs font-normal opacity-70; }
+  .period { @apply m-0 text-sm text-ink/65; }
+  .period span { @apply ml-2 rounded-full bg-sand px-3 py-1 font-semibold text-brown-deep; }
+  .point { @apply !static !rounded-none !border-0 !bg-transparent !p-0 before:!hidden; }
+  .proof { @apply mt-10 grid grid-cols-3 gap-4 border-t border-sand/15 pt-6; }
+  .proof dt { @apply whitespace-nowrap text-lg sm:text-2xl font-bold text-apricot; }
+  .proof dd { @apply text-xs text-sand/75; }
+  .icon-link { @apply text-brown-dark transition hover:-translate-y-1 hover:text-espresso; }
+  .icon-link svg { @apply size-9; }
+  .thumb { @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-1 hover:border-brown hover:shadow-xl; }
+  .cover { @apply grid aspect-video place-items-center overflow-hidden border-b border-line bg-sand; }
+  .cover > img { @apply h-full w-full object-cover object-top; }
+  .cover .flow { @apply m-0 flex-nowrap gap-1 bg-transparent px-2; }
+  .cover .flow li { @apply w-14; }
+  main > div .scroll { @apply h-[32rem]; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
