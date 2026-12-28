@@ -28,6 +28,7 @@ export default async function ProjectPage({ params }) {
         <h1>{p.title}</h1>
         <p className="mt-4 text-lg">{p.summary}</p>
         {p.link && <a className="btn mt-2" href={p.link[0]} target="_blank" rel="noopener">{p.link[1]}</a>}
+        {p.doc && <a className="btn mt-2" href={p.doc} target="_blank" rel="noopener">View documentation slides</a>}
 
         <div className="my-10 rounded-2xl bg-brown p-5 md:p-10">
           {p.full ? (
